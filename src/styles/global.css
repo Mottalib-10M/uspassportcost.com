@@ -148,4 +148,6 @@ a.skip-link:not(:focus) { position: absolute !important; width: 1px !important; 
 /* fil d'Ariane posé sur le bandeau (pas de bande blanche au-dessus) */
 main > div:first-child:not(:has(header[class^="mb-"])):has(~ * header[class^="mb-"] > h1) { background:#0A3161 !important; box-shadow:0 0 0 100vmax #0A3161; clip-path:inset(0 -100vmax); margin:0 auto !important; padding-top:10px !important; padding-bottom:2px !important; }
 main > div:first-child:not(:has(header[class^="mb-"])):has(~ * header[class^="mb-"] > h1) * { color:#fff !important; }
+/* pastille « 2026 rules » posée dans le bandeau : fond du bandeau sous le texte blanc (le fond clair déclaré était repeint par le bandeau) */
+main header[class^="mb-"] ~ p.rounded-full:not(#x):not(#y) { color: #fff !important; background: #0A3161 !important; border: 1px solid rgba(255,255,255,.55); padding: .125rem .75rem !important; margin-bottom: 1.25rem !important; }
 /* === fin de la charte du pays === */
