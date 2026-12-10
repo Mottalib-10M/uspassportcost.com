@@ -13,7 +13,7 @@ export default definePage({
   id: 'renew-passport-online', group: 'renew', order: 210,
   tool: { kind: 'renew', focus: 'online' },
   related: ['passport-renewal', 'guide-when-to-renew', 'passport-processing-time', 'guide-expediters'],
-  sources: ['online', 'mail', 'photos', 'feesPage'],
+  sources: ['online', 'mail', 'photos', 'feesPage', 'ds11Pilot'],
   en: {
     path: 'renew-passport-online', nav: 'Renew online', card: `${$(F.book.adult, 'en')} by card, routine only, age ${O.minAge}+, no travel for ${O.noTravelWeeks} weeks.`,
     title: `Renew Passport Online 2026: Eligibility, ${$(F.book.adult, 'en')} by Card`,
@@ -32,6 +32,8 @@ export default definePage({
 <p>The online form is routine service only, and the State Department asks you to have no trip planned for at least ${O.noTravelWeeks} weeks from the day you submit. The old passport is canceled at submission, so there is no fallback document. The checker flags a trip date inside that period; the full calculator then shows the mail renewal with expedited service as the alternative, at ${h.usd(F.book.adult + F.expedite)} or more.</p>
 <h2>What renewing online costs, and what it saves</h2>
 <p>The fee is identical to the mail renewal. The saving is time and paper: no check, no envelope, no post office, and no outbound mail leg of up to ${T.mailInMaxWeeks} weeks. With 1-3 day delivery, an online book renewal comes to ${h.usd2(on.total)}, charged to your card. You still need a digital photo that meets the same rules as a printed one.</p>
+<h2>Not eligible to renew online: the DS-11 pilot</h2>
+<p>If your passport fails one of these conditions, the State Department’s online DS-11 pilot may still spare you the counter. Open since November 16, 2026 and until November 20, 2027, it starts with adults of 18 and over in the United States who once held a fully valid U.S. passport but cannot use the DS-82. It is a DS-11, not a renewal: the ${h.usd(F.execution)} execution fee is added to the ${h.usd(F.book.adult)} book, identity is checked through Login.gov, and you record the oath yourself. Eligibility is decided by the questions on America.gov (${h.src('ds11Pilot', 'Federal Register notice')}).</p>
 <h2>Unofficial renewal sites</h2>
 <p>Several companies sell “online passport renewal” services. The State Department warns that they are not authorized to accept or process online renewals, that it cannot get involved in disputes with them or refund an unauthorized application, and that only you may sign your application. This site does not sell any service: the ${h.a('guide-expediters', 'expediting guide')} compares government fees with what such companies add.</p>`,
   },
@@ -53,6 +55,8 @@ export default definePage({
 <p>El formulario en línea solo ofrece servicio ordinario, y el Departamento de Estado pide no tener ningún viaje durante al menos ${O.noTravelWeeks} semanas desde el día en que lo envía. El pasaporte viejo queda anulado al enviar, así que no hay documento de respaldo. El verificador señala una fecha de viaje dentro de ese periodo; la calculadora completa muestra entonces la renovación por correo con servicio urgente como alternativa, desde ${h.usd(F.book.adult + F.expedite)}.</p>
 <h2>Lo que cuesta renovar en línea y lo que ahorra</h2>
 <p>La tarifa es idéntica a la del correo. Se ahorra tiempo y papel: sin cheque, sin sobre, sin oficina de correos y sin el tramo de ida de hasta ${T.mailInMaxWeeks} semanas. Con entrega en 1 a 3 días, una renovación de libreta en línea llega a ${h.usd2(on.total)}, cobrados a su tarjeta. Igual necesita una foto digital que cumpla las mismas reglas que una impresa.</p>
+<h2>Si no puede renovar en línea: el piloto del DS-11</h2>
+<p>Si su pasaporte no cumple una de estas condiciones, el piloto del DS-11 en línea del Departamento de Estado quizá le evite ir a un centro. Abierto desde el 16 de noviembre de 2026 y hasta el 20 de noviembre de 2027, empieza con adultos de 18 años o más que están en EE. UU., que tuvieron un pasaporte plenamente válido y no pueden usar el DS-82. Es un DS-11, no una renovación: a la libreta de ${h.usd(F.book.adult)} se suma la tarifa de ejecución de ${h.usd(F.execution)}, la identidad se verifica en Login.gov y usted graba el juramento. Las preguntas de America.gov deciden quién es elegible (${h.src('ds11Pilot', 'aviso del Federal Register')}).</p>
 <h2>Sitios de renovación no oficiales</h2>
 <p>Varias empresas venden servicios de “renovación del pasaporte en línea”. El Departamento de Estado advierte que no están autorizadas a recibir ni tramitar renovaciones en línea, que no puede intervenir en disputas con ellas ni reembolsar una solicitud no autorizada, y que solo usted puede firmar su solicitud. Este sitio no vende ningún servicio: la ${h.a('guide-expediters', 'guía de gestores')} compara las tarifas del gobierno con lo que agregan esas empresas.</p>`,
   },

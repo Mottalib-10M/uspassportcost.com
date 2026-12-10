@@ -1,0 +1,6 @@
+[
+  {"page": "/en/", "chiffre": "Aucune règle de changement des frais de passeport proposée (22 CFR 22.1) ; phrase datée du 10 décembre 2026 (4 endroits de src/content/home.ts, EN et ES)", "source": "Federal Register, règles et projets du State Department (recherche « passport fee »)", "relireLe": "2027-01-15"},
+  {"page": "/en/passport-processing-time/", "chiffre": "Délais 4-6 semaines ordinaire, 2-3 accéléré (page officielle du 5 octobre 2026), non relus depuis le 2026-10-29", "source": "travel.state.gov, Get Your Processing Time (lecture à la main, source bloquée aux programmes)", "relireLe": "2026-12-20"},
+  {"page": "/en/passport-1-3-day-delivery/", "chiffre": "Livraison 1-3 jours 26,87 $ (grille d'octobre 2026) ; une nouvelle grille peut paraître en début d'année", "source": "travel.state.gov, United States Passport Fees (PDF)", "relireLe": "2027-01-15"},
+  {"page": "/en/first-time-passport/", "chiffre": "Pilote DS-11 en ligne (2026-11-16 au 2027-11-20) : publics éligibles susceptibles de s'élargir (acte de naissance, CRBA, étranger)", "source": "Federal Register, Public Notice 13173 (2026-23317) et America.gov", "relireLe": "2027-03-01"}
+]

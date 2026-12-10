@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # historique complet : scripts/date-maj.mjs date le contenu par git
       - name: Setup Node
         uses: actions/setup-node@v4
         with:

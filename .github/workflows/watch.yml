@@ -4,6 +4,8 @@ name: Official sources watch
 # by Mail, 22 CFR 22.1 (eCFR), les fiches pays de l'API Consular Affairs et, pour les Philippines et l'Inde, la dernière
 # copie web.archive.org de leur page pays officielle (scripts/fetch-official.py). Sources joignables depuis un runner
 # GitHub (sonde sources-probe.yml du 2026-10-16 : miroir adoptions.state.gov, eCFR et API 200 ; travel.state.gov 403).
+# Depuis le 2026-11-02, le miroir adoptions.state.gov répond lui aussi 403 (puis redirige vers une page 404) : les pages
+# travel.state.gov se relisent à la main ; l'étape « Veille aveugle » le signale.
 # - Délais publiés modifiés : recopiés dans params-2026.json (--sync-times), tests, commit, redéploiement.
 # - Frais, règles ou texte d'un pays modifiés : les tests échouent ; rien n'est publié, une issue est ouverte
 #   avec l'avant/après pour relecture humaine (RECETTE §17.4, §22).
@@ -63,3 +65,16 @@ jobs:
             git commit -m "Données : relevé officiel du $(date -u +%F)" && git push
             gh workflow run deploy.yml --ref main
           fi
+      # Source muette depuis plus de 14 jours (scripts/.cache-raw/blind.md) : UNE issue « Veille aveugle » tenue à
+      # jour (pas une par passage) et le job échoue, pour que la panne ne se cache plus sous un statut vert.
+      - name: Veille aveugle (source muette > 14 jours)
+        if: hashFiles('scripts/.cache-raw/blind.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s scripts/.cache-raw/blind.md ] || exit 0
+          { echo "Sources officielles muettes depuis plus de 14 jours (relevé du $(date -u +%F)). Les valeurs du site gardent le dernier relevé réussi : à relire à la main dans un navigateur, puis noter la relecture dans reports/chiffres-AAAA-MM-JJ.md."; echo; cat scripts/.cache-raw/blind.md; } > blind-body.md
+          n=$(gh issue list --state open --search 'in:title "Veille aveugle"' --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file blind-body.md; else gh issue create --title "Veille aveugle : source officielle muette depuis plus de 14 jours" --body-file blind-body.md; fi
+          cat scripts/.cache-raw/blind.md
+          exit 1

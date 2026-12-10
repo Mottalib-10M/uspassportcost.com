@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "Règle de validité du passeport par pays, lue dans la fiche « Entry, Exit and Visa Requirements » de l'API Consular Affairs (cadataapi.state.gov), relue à la main le 2026-10-15. quote = phrase officielle mot pour mot ; sha256 de la fiche dans src/data/official.json : si la fiche change, la GitHub Action ouvre une issue et la règle se relit. kind : entry (valide à l'entrée, aucun minimum écrit), stay (valide toute la durée du séjour), afterDeparture (N mois après la date de départ), afterEntry (N mois après la date d'arrivée). recommend : conseil du Département d'État en plus de la règle. Exception : pour les Philippines (RP) et l'Inde (IN), la fiche de l'API ne porte aucune règle de validité ; la règle vient de l'encadré de la page pays officielle de travel.state.gov, lue dans sa dernière copie archivée par web.archive.org (source = archive ; date de la copie dans official.json, relue le 2026-10-16) ; kind afterVisa : N mois après la demande de visa.",
-  "checked": "2026-10-15",
+  "checked": "2026-12-10",
   "list": [
     { "code": "MX", "slug": { "en": "mexico", "es": "mexico" }, "name": { "en": "Mexico", "es": "México" }, "kind": "entry", "months": 0, "card": "land-sea", "region": "americas",
       "quote": ["Air travel: You need a passport book to enter Mexico. You can’t use a U.S. passport card to board a plane at the airport.", "Land travel: You need a passport book or card to enter Mexico."],

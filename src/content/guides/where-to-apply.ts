@@ -21,7 +21,7 @@ const tops = (l: 'en' | 'es') => top.map(([k, v]) => `${nm(k, l)} (${n(v.total, 
 export default definePage({
   id: 'where-to-apply', group: 'guides', order: 712, mini: 'where', data: { states: true },
   related: ['first-time-passport', 'passport-appointment', 'passport-execution-fee', 'child-passport', 'passport-renewal'],
-  sources: ['whereToApply', 'appointment', 'caApi', 'mail'],
+  sources: ['whereToApply', 'appointment', 'caApi', 'mail', 'ds11Pilot'],
   en: {
     path: 'where-to-apply-for-a-passport', nav: 'Where to apply', card: 'Acceptance facility, mail, online or passport agency: which door fits your case, state by state.',
     title: 'Passport Application Locations 2026: Facility, Mail, Agency',
@@ -44,6 +44,7 @@ export default definePage({
 <p>These are not State Department offices. They are post offices, clerks of court, county and city offices and libraries that have agents trained to check identity, witness the signature and forward the application. The Consular Affairs data service lists ${h.num(st.locations_total)} location entries, among them ${h.num(postal)} postal facilities and ${h.num(libraries)} libraries. The table below counts them by state. Each facility collects the ${h.usd(F.execution)} execution fee on its own terms and may sell faster mail to the State Department, USPS Priority Mail Express, at a price it sets.</p>
 <h2>Mail and online</h2>
 <p>For eligible adults, the best door is often no door at all. A DS-82 travels by mail to one of the processing centers listed on the renewal page, and the facility fee disappears. Online renewal skips the envelope as well. Both cost ${h.usd(F.book.adult)} for a book. Online, you must be in the United States and have no travel planned for six weeks.</p>
+<p>A third online door opened on November 16, 2026: the DS-11 pilot on America.gov, for some adults in the United States who would otherwise go to a facility, at first former passport holders who cannot use the DS-82 and naturalized citizens applying for the first time. It keeps the ${h.usd(F.execution)} execution fee and runs until November 20, 2027 (${h.src('ds11Pilot', 'Federal Register notice')}).</p>
 ${h.mini('lastDay')}
 <h2>Passport agencies and centers</h2>
 <p>The ${h.P.network.agencies} agencies and centers listed by the State Department, from Boston and New York to Honolulu and San Juan, process all applications and receive the public only by appointment. Appointments are free and booked in the Online Passport Appointment System, for up to seven people in a household; a request to pay for one should be treated as fraud. At the counter, the ${h.usd(F.expedite)} expedite fee is always charged, whatever the date of your trip.</p>
@@ -76,6 +77,7 @@ ${h.mini('lastDay')}
 <p>No son oficinas del Departamento de Estado. Son oficinas de correos, juzgados, oficinas del condado y de la ciudad y bibliotecas con agentes capacitados para verificar la identidad, presenciar la firma y enviar la solicitud. El servicio de datos de Asuntos Consulares lista ${h.num(st.locations_total)} lugares, entre ellos ${h.num(postal)} oficinas postales y ${h.num(libraries)} bibliotecas. La tabla de abajo los cuenta por estado. Cada centro cobra la tarifa de ejecución de ${h.usd(F.execution)} según sus reglas y puede vender el envío rápido al Departamento, USPS Priority Mail Express, al precio que fije.</p>
 <h2>Por correo y en línea</h2>
 <p>Para los adultos elegibles, la mejor puerta muchas veces es no salir de casa. Un DS-82 viaja por correo a uno de los centros de trámite que indica la página de renovación, y la tarifa del centro desaparece. La renovación en línea se salta también el sobre. Las dos cuestan ${h.usd(F.book.adult)} por la libreta. En línea, debe estar en EE. UU. y no tener viajes en seis semanas.</p>
+<p>Una tercera puerta en línea se abrió el 16 de noviembre de 2026: el piloto del DS-11 en America.gov, para algunos adultos en EE. UU. que de otro modo irían a un centro, al principio antiguos titulares que no pueden usar el DS-82 y ciudadanos naturalizados que piden su primer pasaporte. Mantiene la tarifa de ejecución de ${h.usd(F.execution)} y dura hasta el 20 de noviembre de 2027 (${h.src('ds11Pilot', 'aviso del Federal Register')}).</p>
 ${h.mini('lastDay')}
 <h2>Agencias y centros de pasaportes</h2>
 <p>Las ${h.P.network.agencies} agencias y centros que lista el Departamento de Estado, de Boston y Nueva York a Honolulu y San Juan, procesan todas las solicitudes y solo atienden con cita. Las citas son gratis y se reservan en el sistema de citas en línea, hasta para siete personas de un hogar; un pedido de pago por una cita debe tratarse como fraude. En la ventanilla siempre se cobra la tarifa urgente de ${h.usd(F.expedite)}.</p>

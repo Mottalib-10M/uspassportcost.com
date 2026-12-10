@@ -102,6 +102,7 @@
     "photos": { "url": "https://travel.state.gov/en/passports/apply/help/photos.html", "label": { "en": "U.S. Department of State, Passport Photos", "es": "Departamento de Estado, fotos de pasaporte" } },
     "caApi": { "url": "https://cadataapi.state.gov/", "label": { "en": "Bureau of Consular Affairs, public data API (country information, passport statistics, application locations)", "es": "Oficina de Asuntos Consulares, API de datos públicos (países, estadísticas, lugares de solicitud)" } },
     "schengen": { "url": "https://travel.state.gov/en/international-travel/planning/guidance/europe.html", "label": { "en": "U.S. Department of State, U.S. Travelers in Europe's Schengen Area", "es": "Departamento de Estado, viajeros en el espacio Schengen" } },
-    "opm": { "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/", "label": { "en": "U.S. Office of Personnel Management, Federal Holidays", "es": "Oficina de Gestión de Personal, días feriados federales" } }
+    "opm": { "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/", "label": { "en": "U.S. Office of Personnel Management, Federal Holidays", "es": "Oficina de Gestión de Personal, días feriados federales" } },
+    "ds11Pilot": { "url": "https://www.federalregister.gov/documents/2026/11/16/2026-23317/pilot-for-online-version-of-application-for-a-us-passport-form-ds-11", "label": { "en": "Federal Register, Public Notice 13173: online DS-11 pilot (November 16, 2026)", "es": "Federal Register, aviso público 13173: piloto del DS-11 en línea (16 de noviembre de 2026)" } }
   }
 }

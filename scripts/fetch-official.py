@@ -388,18 +388,22 @@ def main():
     for name in ('fee_chart', 'fee_page', 'cfr', 'times', 'get_fast', 'refund', 'online', 'mail', 'countries', 'stats'):
         if isinstance(res.get(name), dict) and 'error' in res[name]:
             repli = ' Repli : les frais restent vérifiés contre 22 CFR 22.1 (eCFR) et les fiches pays contre l\'API Consular Affairs ; les autres valeurs gardent le dernier relevé valide.' if name in ('fee_chart', 'fee_page') else ''
-            changes.append(f'### Source injoignable : {name}\n\n{res[name]["error"]}.{repli}\n')
-            if name in old:  # on garde le dernier relevé valide plutôt qu'une erreur
-                res[name] = {**old[name], 'stale_since': today}
+            if 'stale_since' not in (old.get(name) or {}):  # signalée une fois, à la première panne
+                changes.append(f'### Source injoignable : {name}\n\n{res[name]["error"]}.{repli}\n')
+            if name in old:  # on garde le dernier relevé valide, et la date de la PREMIÈRE panne (pas celle du jour)
+                res[name] = {**old[name], 'stale_since': old[name].get('stale_since', today)}
+        elif isinstance(res.get(name), dict):
+            res[name]['read_at'] = today  # dernière lecture réussie, affichée par source sur la page Méthode
     for c, v in list((res.get('countries') or {}).items()):
         if isinstance(v, dict) and 'error' in v:
-            changes.append(f'### Source injoignable : page pays {c}\n\n{v["error"]}.\n')
             prev = (old.get('countries') or {}).get(c)
+            if not (prev or {}).get('stale_since'):
+                changes.append(f'### Source injoignable : page pays {c}\n\n{v["error"]}.\n')
             if prev and 'error' not in prev:
-                res['countries'][c] = {**prev, 'stale_since': today}
+                res['countries'][c] = {**prev, 'stale_since': prev.get('stale_since', today)}
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
     for k in ('fee_chart', 'fee_page', 'cfr', 'times', 'get_fast', 'refund', 'online', 'mail'):
-        a, b = {x: y for x, y in (old.get(k) or {}).items() if x not in ('sha256', 'stale_since')}, {x: y for x, y in res[k].items() if x not in ('sha256', 'stale_since')}
+        a, b = {x: y for x, y in (old.get(k) or {}).items() if x not in ('sha256', 'stale_since', 'read_at')}, {x: y for x, y in res[k].items() if x not in ('sha256', 'stale_since', 'read_at')}
         if a != b:
             changes.append(f'### {k}\n\nAvant : `{json.dumps(a, ensure_ascii=False)}`\n\nAprès : `{json.dumps(b, ensure_ascii=False)}`\n')
     for c, v in (res.get('countries') or {}).items():
@@ -422,8 +426,15 @@ def main():
             open(PARAMS, 'a').write('\n')
             changes.insert(0, f'### Délais recopiés dans params-2026.json\n\n{json.dumps(cur)} → {json.dumps(new)}\n')
             print('délais mis à jour dans params-2026.json')
+    # Veille aveugle : une source muette depuis plus de 14 jours. Le workflow ouvre UNE issue (pas une par passage)
+    # et échoue, pour que la panne se voie (audit du 2026-12-10 : 7 sources muettes 5 semaines sous un statut vert).
+    limite = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
+    aveugles = [f'- {k} : muette depuis le {v["stale_since"]}, dernière lecture réussie le {v.get("read_at", "?")}'
+                for k, v in res.items() if isinstance(v, dict) and v.get('stale_since', '9999') < limite]
     if '--report' in sys.argv:
         open(os.path.join(RAW, 'changes.md'), 'w').write('\n'.join(changes))
+        open(os.path.join(RAW, 'blind.md'), 'w').write('\n'.join(aveugles))
+    if aveugles: print('VEILLE AVEUGLE\n' + '\n'.join(aveugles))
     print(f'{len(changes)} écart(s)')
     for c in changes: print(c)
 

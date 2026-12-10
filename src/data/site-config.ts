@@ -9,7 +9,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-15';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Publisher of a free US passport cost and arrival-date calculator built on State Department fee charts", "es": "Editor de una calculadora gratuita del costo y la fecha de llegada del pasaporte de EE. UU., con las tarifas del Departamento de Estado"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the State Department's own fee chart (October 2026 edition), the fee schedule in 22 CFR 22.1 and the processing times page, then adds up what you will write on each check and when the passport should reach your mailbox. No expediting service is sold here and nothing you type leaves your browser.", "es": "Radif Partners lee la tabla de tarifas del Departamento de Estado (edición de octubre de 2026), la lista de tarifas del 22 CFR 22.1 y la página de tiempos de trámite, y suma lo que usted escribirá en cada cheque y cuándo debería llegar el pasaporte a su buzón. Aquí no se vende ningún servicio de agilización y nada de lo que escribe sale de su navegador."};
