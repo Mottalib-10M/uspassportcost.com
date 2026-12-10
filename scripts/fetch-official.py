@@ -381,7 +381,7 @@ def main():
             res[name] = {'error': f'{type(e).__name__}: {e}'}
             print('ERREUR', name, e)
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    # Écarts avec le relevé précédent (hors date et statistiques qui bougent seules).
+    # Écarts avec le relevé précédent (hors dates de lecture, édition eCFR et statistiques qui bougent seules).
     changes = []
     # Source injoignable (miroir du Bureau consulaire, eCFR ou API hors service, runner bloqué) : on le signale et
     # on garde son dernier relevé valide, marqué « stale_since » ; les autres sources continuent d'être contrôlées.
@@ -403,7 +403,7 @@ def main():
                 res['countries'][c] = {**prev, 'stale_since': prev.get('stale_since', today)}
     json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
     for k in ('fee_chart', 'fee_page', 'cfr', 'times', 'get_fast', 'refund', 'online', 'mail'):
-        a, b = {x: y for x, y in (old.get(k) or {}).items() if x not in ('sha256', 'stale_since', 'read_at')}, {x: y for x, y in res[k].items() if x not in ('sha256', 'stale_since', 'read_at')}
+        a, b = {x: y for x, y in (old.get(k) or {}).items() if x not in ('sha256', 'stale_since', 'read_at', 'issue_date')}, {x: y for x, y in res[k].items() if x not in ('sha256', 'stale_since', 'read_at', 'issue_date')}
         if a != b:
             changes.append(f'### {k}\n\nAvant : `{json.dumps(a, ensure_ascii=False)}`\n\nAprès : `{json.dumps(b, ensure_ascii=False)}`\n')
     for c, v in (res.get('countries') or {}).items():
