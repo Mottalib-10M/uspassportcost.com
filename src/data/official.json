@@ -1,5 +1,5 @@
 {
- "retrieved_at": "2026-12-10",
+ "retrieved_at": "2026-12-11",
  "fee_chart": {
   "file": "Passport_Fees_OCT_2026.pdf",
   "url_official": "https://travel.state.gov/content/dam/tsg_aem/passports/documents/forms-fees/Passport_Fees_OCT_2026.pdf",
@@ -84,7 +84,7 @@
   "file_search": 150.0,
   "card_16_plus": 30.0,
   "card_under_16": 15.0,
-  "read_at": "2026-12-10"
+  "read_at": "2026-12-11"
  },
  "times": {
   "url_official": "https://travel.state.gov/en/passports/apply/help/processing-time.html",
@@ -387,7 +387,7 @@
     "Valid passport requirements Must be valid for 6 months past the date of visa application to obtain a visa. 2 blank passport pages required."
    ]
   },
-  "read_at": "2026-12-10"
+  "read_at": "2026-12-11"
  },
  "stats": {
   "issuances_fy": [
@@ -1575,6 +1575,6 @@
    }
   },
   "locations_total": 14321,
-  "read_at": "2026-12-10"
+  "read_at": "2026-12-11"
  }
 }
