@@ -14,6 +14,9 @@ const three = addMonths(EXP, -3);
 const worst = 7 * (T.mailInMaxWeeks + T.routineWeeks[1] + T.mailOutMaxWeeks);
 const mailBy = addDays(six, -worst);
 const closes = addDays(addYears(EXP, O.expiredLessThanYears), -1);
+// Passeports qui expirent en 2027 (requêtes « my passport expires in January 2027 when should I renew it ») : mêmes règles, quatre dates.
+const EXP_2027 = ['2027-01-15', '2027-04-15', '2027-07-15', '2027-10-15'];
+const rows2027 = (date: (iso: string) => string) => EXP_2027.map((e) => [date(e), date(addYears(e, -O.expiringWithinYears)), date(addMonths(e, -6)), date(addDays(addMonths(e, -6), -worst))]);
 
 export default definePage({
   id: 'guide-when-to-renew', group: 'guides', order: 710, mini: 'renewWindow',
@@ -49,7 +52,11 @@ ${h.mini('expiry')}
 <h2>Signals that it is time</h2>
 <p>Three situations call for renewing now rather than later. A trip already booked to a six-month country whose arrival date is less than six months before expiry. Visa pages close to full, since some destinations, such as Vietnam and Türkiye, need blank pages or space for stamps. And a name change you want reflected in the passport, which online renewal cannot handle.</p>
 <h2>Children are a separate calendar</h2>
-<p>Passports for children under 16 last five years and cannot be renewed: each one is a new application in person with both parents’ consent. Their six-month cliff arrives at four and a half years. Families often find the child’s passport is the one that blocks a trip, so check those dates first with the ${h.a('passport-validity', 'validity checker')}.</p>`,
+<p>Passports for children under 16 last five years and cannot be renewed: each one is a new application in person with both parents’ consent. Their six-month cliff arrives at four and a half years. Families often find the child’s passport is the one that blocks a trip, so check those dates first with the ${h.a('passport-validity', 'validity checker')}.</p>
+<h2>Passport expiring in 2027: when to renew it</h2>
+<p>The same rules give these dates for a passport that expires in 2027. Online renewal is already open for every one of them, since it opens one year before expiry. The six-month line is the last day the passport still works for a six-month country such as Thailand or Peru; the last mailing day is the latest date for a routine renewal by mail to come back before that line, with ${worst} days of mail and processing at the slowest published times. For a passport expiring in January 2027, the six-month line was in July 2026: it only works now for the United States’ neighbors and countries that require validity for the length of the stay, so renew it now, by mail or online, before booking any trip abroad.</p>
+${h.table(['Expires on', 'Online renewal opens', 'Six-month line', 'Last routine mailing day'], rows2027(h.date), 'Passports expiring in 2027: key renewal dates', ['l', 'l', 'l', 'l'])}
+<p>For any other date, enter the expiration date in the calendar above. Renewal fees do not depend on the date you renew: ${h.usd(F.book.adult)} for a book in 2027 as in 2026, unless the State Department publishes a new fee rule in the Federal Register.</p>`,
   },
   es: {
     path: 'cuando-renovar-el-pasaporte', nav: 'Cuándo renovar', card: 'Las fechas que importan antes del vencimiento: seis meses, la ventana en línea y el último día seguro.',
@@ -81,6 +88,10 @@ ${h.mini('expiry')}
 <h2>Señales de que es el momento</h2>
 <p>Tres situaciones piden renovar ya y no después. Un viaje reservado a un país de seis meses cuya llegada cae a menos de seis meses del vencimiento. Páginas de visa casi llenas, porque algunos destinos, como Vietnam y Turquía, exigen páginas libres o espacio para sellos. Y un cambio de nombre que quiere ver en el pasaporte, algo que la renovación en línea no puede hacer.</p>
 <h2>Los menores tienen otro calendario</h2>
-<p>Los pasaportes de menores de 16 años duran cinco años y no se renuevan: cada uno es una solicitud nueva en persona con el consentimiento de ambos padres. Su límite de seis meses llega a los cuatro años y medio. Muchas familias descubren que el pasaporte del niño es el que impide el viaje, así que revise primero esas fechas con el ${h.a('passport-validity', 'verificador de vigencia')}.</p>`,
+<p>Los pasaportes de menores de 16 años duran cinco años y no se renuevan: cada uno es una solicitud nueva en persona con el consentimiento de ambos padres. Su límite de seis meses llega a los cuatro años y medio. Muchas familias descubren que el pasaporte del niño es el que impide el viaje, así que revise primero esas fechas con el ${h.a('passport-validity', 'verificador de vigencia')}.</p>
+<h2>Pasaporte que vence en 2027: cuándo renovarlo</h2>
+<p>Las mismas reglas dan estas fechas para un pasaporte que vence en 2027. La renovación en línea ya está abierta para todos, porque abre un año antes del vencimiento. La línea de seis meses es el último día en que el pasaporte sirve para un país que pide seis meses, como Tailandia o Perú; el último día de envío es la fecha límite para que una renovación ordinaria por correo vuelva antes de esa línea, con ${worst} días de correo y trámite en los plazos publicados más lentos. Si su pasaporte vence en enero de 2027, la línea de seis meses quedó atrás en julio de 2026: hoy solo sirve para los vecinos de Estados Unidos y los países que piden vigencia durante la estancia, así que conviene renovarlo ya, por correo o en línea, antes de reservar un viaje al extranjero.</p>
+${h.table(['Vence el', 'Abre la renovación en línea', 'Línea de seis meses', 'Último envío ordinario'], rows2027(h.date), 'Pasaportes que vencen en 2027: fechas clave de renovación', ['l', 'l', 'l', 'l'])}
+<p>Para cualquier otra fecha, escriba la fecha de vencimiento en el calendario de arriba. La tarifa no depende de cuándo renueve: ${h.usd(F.book.adult)} por la libreta en 2027 igual que en 2026, salvo que el Departamento de Estado publique una nueva norma de tarifas en el Federal Register.</p>`,
   },
 });
